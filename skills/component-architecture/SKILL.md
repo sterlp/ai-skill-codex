@@ -204,3 +204,4 @@ Details: [references/testing.md](references/testing.md), UI: [references/fronten
 5. [testing.md](references/testing.md) — end-to-end, stubs, `TransactionTemplate`, test data
 6. [naming-conventions.md](references/naming-conventions.md) — default names, legacy JEE mapping, events
 7. [archunit-rules.md](references/archunit-rules.md) — Spring Modulith, ArchUnit rules
+   
