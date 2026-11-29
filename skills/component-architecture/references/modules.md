@@ -107,3 +107,4 @@ responsibility"), not the code line by line. Spring Modulith's PlantUML output
 Example of "one owner per responsibility" for docs hosting (from `publish-docs-with-spring-boot`):
 the `docs-site` build module owns the build, a `DocsConfig` owns delivery, the security config owns access,
 the UI only links. No responsibility is split across two places.
+   
