@@ -86,3 +86,4 @@ listening domain component's internal facade (`*Service`).
 - **Swallowed exceptions:** catching an exception inside a `@Transactional` method without rethrowing
   prevents the rollback. Checked exceptions need `rollbackFor`.
 - `@Transactional` is local to one DB; across modules/services use sagas/compensation.
+    
