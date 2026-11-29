@@ -49,3 +49,4 @@ price of this decision, paid deliberately.
 The connector converts the internal model into the external system's classes. Those belong to the
 connector and model the foreign system — they are neither `*Entity` nor API classes of the api module, and
 ArchUnit rule 7 does not apply to them.
+  
