@@ -83,3 +83,4 @@ foreign entity. `*Event` classes consumed by listeners are no entity reference.
 Classes of the api module are not referenced by services, functions or repositories. Exception:
 enums and strong IDs. A service returning an `*Entity` is **correct**; only the DTO is forbidden there.
 See [model-boundary.md](model-boundary.md).
+    
