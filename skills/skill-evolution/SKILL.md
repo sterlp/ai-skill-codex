@@ -70,3 +70,4 @@ Record accepted and rejected skill proposals so ineffective guidance is not prop
 | Date | Iteration | Skill | Proposal | Outcome | Evidence |
 |---|---|---|---|---|---|
 ```
+  
