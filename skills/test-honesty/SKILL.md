@@ -47,6 +47,24 @@ Recurring shapes here (2026-09-03, cycles 2b-1…3b):
   does not vouch for four others. A test that cannot be red first is declared a characterization test.
   (I1-D 2026-11-13: only 1 of 5 new tests was shown red before the fix.)
 
+## Mutation proofs with existing product code (28.1/28.2)
+
+When the product code already exists and tests are added after:
+
+- **Rot nur per Mutation der zuständigen Zeile belegbar** — Konstruktor-/Importfehler zählen nie.
+  Die Mutation muss im selben Modul/der selben Zeile sitzen wie der zu beweisende Pfad.
+  (28.2: M7, M4, M11 — drei „grüne" Mutationen, weil Orakel unscharf oder Observer falsch verdrahtet.)
+- **Jeder Hook/Fault muss im Test nachweislich feuern.** Ein ask-Hook ohne Frage, ein Fault beim
+  falschen `read_steps`-Aufruf, falsche Werkzeugargumente → Test grün ohne Beweiskraft.
+  (28.2 AC6: `ask-Hook` lief nie, `workflow_replace_text` bekam falsche Argumente — Test trotzdem grün.)
+- **Orakel je Zeile exakt, nie `in gesamttext`/`or`/`>=`.** Eine Nachbarzeile mit demselben
+  Substring maskiert die Mutation (28.2b M11[unconsulted]: „Bild nicht herangezogen" in Zeile 3
+  verdeckte das Fehlen in Zeile 2).
+- **Observer protokollieren Aufrufe, nicht nur Nicht-None-Rückgaben.** Zwei Guards, die auf
+  unterschiedliche Statusse gaten, sehen in einem Nur-Nicht-None-Observer identisch aus —
+  die Reihenfolge ist nicht prüfbar (28.2b M4: QuestionGuard gibt für DONE_LOOP None zurück,
+  Observer loggte nur `["loop"]` — Reihenfolge ununterscheidbar).
+
 ## Absence and negative tests need a valid neighbour
 
 - **"X is not shown/not restored/not rendered" is self-green** if the code path never draws anything.
