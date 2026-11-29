@@ -19,3 +19,4 @@ as the compact knowledge layer, and `.agents/skills/*/SKILL.md` as the executabl
 loop (one skill outcome per cycle) also lives in the PO prompt, so it runs without this skill; the
 skill adds the wiki, the ledger and the validation gate. Automated benchmarks and multi-agent
 optimisation are deliberately omitted until their cost is justified.
+  
