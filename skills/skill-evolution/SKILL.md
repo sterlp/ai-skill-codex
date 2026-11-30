@@ -1,6 +1,6 @@
 ---
 name: skill-evolution
-description: Grow a project's own skills from cycle experience — once per cycle decide one create/update/delete on `.agents/skills`, migrate generic AGENTS*.md passages into skills, and keep a project wiki (patterns + accepted/rejected ledger) so rejected proposals are not repeated. Use at cycle close / retro, in night cycles after each finished story, or when an agent proposes or criticises a skill.
+description: Grow a project's own skills from cycle experience — score every used skill per cycle (+1 helped, −1 hindered; 0 → rewrite, −1 → delete), create at most one new skill per cycle, migrate generic AGENTS*.md passages into skills, and keep a project wiki (patterns + ledger) so rejected proposals are not repeated. Use at cycle close / retro, in night cycles after each finished story, or when an agent proposes or criticises a skill.
 ---
 
 # Skill evolution
@@ -10,44 +10,47 @@ finished story. This check never starts another review loop.
 
 ## Where things live (per project, committed with the cycle)
 
-- `.agents/skills/<name>/SKILL.md` — the project's executable skills: procedures, traps, review checks.
+- `.agents/skills/<name>/SKILL.md` — executable skills: procedures, traps, checks. Frontmatter
+  `score: <n>` records whether the skill pays off.
 - `.agents/skills/wiki/index.md` — compact patterns (problem · root cause · proven response ·
-  evidence). The folder has no `SKILL.md`, so it is never loaded as a skill.
-- `.agents/skills/wiki/skill-impact.md` — ledger, one row per outcome, including `no change` and
-  rejections.
+  evidence). No `SKILL.md` in the folder, so it is never loaded as a skill.
+- `.agents/skills/wiki/skill-impact.md` — ledger, one row per create/rewrite/delete/rejection.
 - Wiki missing? Create both files with the headers below in the same cycle.
+
+## What belongs in a skill
+
+Only what was expensive to learn and will come back: a procedure, a trap, a hard-won fact — short,
+with its applicability condition. Not one-off decisions, not traces, not a failure without a
+solution. Business rules stay in feature docs, decisions in ADRs, session state in
+`docs/memory.md`, how docs are written in the doc method, cross-project rules in the memory tool.
 
 ## Inputs
 
-1. Review findings, especially "skill/instruction gap", and the agents' skill-usefulness reports.
+1. The agents' usefulness reports (the footer of every skill read) and review findings, especially
+   "skill/instruction gap".
 2. Skill proposals and problems from Dev/Plan reports and compaction summaries.
-3. AGENTS*.md: generic, procedure-like passages (build recipes, traps, test patterns). Migrate them
-   into a skill and leave only the trigger line ("X → skill y").
-4. Corrections the Jon had to repeat in this cycle.
+3. Generic, procedure-like passages in AGENTS*.md — migrate them, leave only the trigger
+   ("X → skill y").
+4. Corrections the PO had to repeat in this cycle.
 
 ## Loop
 
-1. **Observe:** compare plan, implementation, tests, review findings and evidence — successes too.
-2. **Consolidate:** check `wiki/index.md` and the ledger first. Already rejected? Do not re-propose
-   without new evidence.
-3. **Decide exactly one:** `no change` · `create <skill>` · `update <skill>` (shorten rather than
-   append) · `delete <skill>` (wrong, outdated, harmful, or never used despite the chance).
-4. **Validate:** show that the change would have prevented the observed failure or preserves the
-   success — prefer a falsifiable test or break-the-fix evidence. Deleting needs the same evidence.
-5. **Gate:** keep it only with evidence and without conflicting guidance; otherwise revert.
-6. **Record:** one ledger row. A wiki pattern only when the lesson is reusable but not (yet) a
-   procedure.
-7. **Hand over:** add the trigger line to the agent file (e.g. AGENTS-DEV.md) and name the skill
-   path to Plan and Dev in the next cycle.
+1. Score: for every skill used this cycle, at most ±1 — helped +1, hindered or wrong −1, unused 0.
+   A new skill starts at `score: 1`.
+2. Act on the score: `0` → rewrite (keeps 0, so the next miss deletes it); `−1` → delete. A plain
+   correction is always allowed and leaves the score unchanged.
+3. Create at most one new skill per cycle — the most expensive lesson. Grow by tightening, not by
+   appending; a skill that keeps growing gets split or cut.
+4. Check the ledger first: already rejected? Do not re-propose without new evidence.
+5. Gate: a create, rewrite or delete needs evidence that it would have prevented the observed
+   failure or keeps the success; otherwise drop it.
+6. Record one ledger row per create/rewrite/delete/rejection; score-only changes need no row. A
+   wiki pattern only when the lesson is reusable but not (yet) a procedure.
+7. Hand over: trigger line in the agent file (e.g. AGENTS-DEV.md), skill path to Plan and Dev in the
+   next cycle.
 
-## Boundaries
-
-- Skills hold procedures, applicability conditions and checks. Business rules stay in feature docs,
-  decisions in ADRs, session state in `docs/memory.md`, raw traces in plans and evidence files.
-- A rule about how docs are written belongs to the doc method, not to a skill.
-- Cross-project behaviour rules go to the memory tool. Promote a project skill to a global one only
-  after it proved useful in at least two projects.
-- Agents write the skill; the Jon reads every change back before accepting it.
+Agents write the skill content; the PO books the score and reads every change back. Promote a
+project skill to a global one only after it proved useful in at least two projects.
 
 ## Wiki file headers
 
@@ -57,7 +60,7 @@ finished story. This check never starts another review loop.
 # Skill knowledge
 
 Compact catalog of reusable patterns learned from implementation iterations. Each entry states
-**problem · root cause · proven response · evidence**.
+problem · root cause · proven response · evidence.
 ```
 
 `wiki/skill-impact.md`:
@@ -70,4 +73,3 @@ Record accepted and rejected skill proposals so ineffective guidance is not prop
 | Date | Iteration | Skill | Proposal | Outcome | Evidence |
 |---|---|---|---|---|---|
 ```
-  
