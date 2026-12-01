@@ -20,3 +20,4 @@ as the compact knowledge layer, and `.agents/skills/*/SKILL.md` as the executabl
 loop (score per used skill, at most one new skill per cycle) also lives in the PO prompt, so it runs
 without this skill; the skill adds the wiki, the ledger and the evidence gate. Automated benchmarks and multi-agent
 optimisation are deliberately omitted until their cost is justified.
+  
