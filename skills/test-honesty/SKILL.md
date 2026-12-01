@@ -120,3 +120,4 @@ When the product code already exists and tests are added after:
   (Origin 2026-10-28, R-CC-18.5: removing the per-turn compact flag left
   `AbstractAgentCompactResultTest.autoCompactRetriesAfterFailure` outside the plan inventory — second
   occurrence of this shape, first one 2026-10-19 with two tests missing from the same kind of list.)
+  
