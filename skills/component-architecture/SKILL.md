@@ -1,6 +1,7 @@
 ---
 name: component-architecture
-description: Domain-cut component architecture for Spring Boot backends and their React/TypeScript UI — facades, functions, repository, connector, shared; pages and UI components; Maven modules by domain with own api modules and generated TypeScript types; plug-in modules; transactions, naming, testability, ArchUnit/Spring Modulith. Use when structuring new code, adding a feature, component, page or module, deciding where logic, transactions or server calls belong, reviewing boundaries or naming, setting up tests, or when "component architecture", "Komponenten-Architektur", "facade", "connector", "shared", "page", "widget" or "api module" are mentioned.
+description: Domain-cut component architecture for Spring Boot backends and React/TypeScript UIs — facades, functions, repository, connector, shared, pages, Maven modules by domain with api modules, transactions, naming, ArchUnit. Use when structuring new code, a feature, page or module, deciding where logic, transactions or server calls belong, or reviewing boundaries and naming (Komponenten-Architektur).
+score: 4
 ---
 
 # Component architecture
@@ -145,6 +146,10 @@ Details: [references/testing.md](references/testing.md), UI: [references/fronten
   - [ ] A hidden, unnamed building block? -> extract it as its own building block
   ```
   Only if all four are "no" is going over a rare exception — re-check on every change.
+- **Cross-cutting rule = one small function at the shared path:** a rule that applies to every variant
+  (length limit, trimming, wrapping untrusted content, masking secrets) is one small function on the path all
+  variants pass (e.g. the tool executor), never a copy per variant. A per-variant limit that only repeats the
+  shared one is a smell — remove it; a variant keeps its own only for its domain (paging, result count).
 - **Internal facade maturity:** as it grows, it delegates to functions until only control flow (if/loop,
   transaction boundary) is left. The transaction boundary stays with it.
 - **Docs:** a module's docs live in the module (`<module>/docs/`); comments only for what the code cannot tell.
@@ -205,3 +210,7 @@ Details: [references/testing.md](references/testing.md), UI: [references/fronten
 6. [naming-conventions.md](references/naming-conventions.md) — default names, legacy JEE mapping, events
 7. [archunit-rules.md](references/archunit-rules.md) — Spring Modulith, ArchUnit rules
    
+
+---
+
+Feedback: report to the PO (Jon) whether this skill helped, what was wrong, outdated or missing, and concrete change wishes. Edit it only on his order.

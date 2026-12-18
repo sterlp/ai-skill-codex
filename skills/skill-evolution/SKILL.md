@@ -1,33 +1,37 @@
 ---
 name: skill-evolution
-description: Grow a project's own skills from cycle experience — score every used skill per cycle (+1 helped, −1 hindered; 0 → rewrite, −1 → delete), create at most one new skill per cycle, migrate generic AGENTS*.md passages into skills, and keep a project wiki (patterns + ledger) so rejected proposals are not repeated. Use at cycle close / retro, in night cycles after each finished story, or when an agent proposes or criticises a skill.
+description: Use at cycle close or retro, in night cycles after each finished story, when an agent reports on, proposes or criticises a skill, or when a lesson was expensive and will come back.
+score: 4
 ---
 
 # Skill evolution
 
 Use once per cycle, after the review verdict and before approval. In night cycles: after each
-finished story. This check never starts another review loop.
+finished story. This check never starts another review loop. How to write a skill: skill `writing-skills`.
 
-## Where things live (per project, committed with the cycle)
+## Where things live
 
-- `.agents/skills/<name>/SKILL.md` — executable skills: procedures, traps, checks. Frontmatter
-  `score: <n>` records whether the skill pays off.
-- `.agents/skills/wiki/index.md` — compact patterns (problem · root cause · proven response ·
-  evidence). No `SKILL.md` in the folder, so it is never loaded as a skill.
-- `.agents/skills/wiki/skill-impact.md` — ledger, one row per create/rewrite/delete/rejection.
-- Wiki missing? Create both files with the headers below in the same cycle.
+- `<skill>/SKILL.md` — the executable skill: procedures, traps, checks. Frontmatter `score: <n>`.
+- `<skill>/wiki.md` — the skill's memory, next to it, for global **and** project skills: notes,
+  change ledger, usage. Every lane reads and writes the same file, so lessons from other projects
+  are visible. `skillRead` loads only `SKILL.md`; the wiki costs nothing at load time. Missing?
+  Create it with the template below when the first row is due.
+- Global skills: `/home/aifactory/fabric-config/skills/<name>/` — after every change
+  `saveFactorySkills`. Project skills: `<repo>/.agents/skills/<name>/` — committed with the cycle.
+- Patterns without an owning skill (process lessons): `skill-evolution/wiki.md`. A project-only
+  pattern that fits no skill: `<repo>/.agents/skills/wiki/index.md`.
 
 ## What belongs in a skill
 
 Only what was expensive to learn and will come back: a procedure, a trap, a hard-won fact — short,
 with its applicability condition. Not one-off decisions, not traces, not a failure without a
 solution. Business rules stay in feature docs, decisions in ADRs, session state in
-`docs/memory.md`, how docs are written in the doc method, cross-project rules in the memory tool.
+`docs/memory.md`, cross-project rules in the memory tool.
 
 ## Inputs
 
-1. The agents' usefulness reports (the footer of every skill read) and review findings, especially
-   "skill/instruction gap".
+1. The agents' reports (footer of every skill): helped or not, what was wrong/outdated/missing,
+   change wishes for description or content. Review findings, especially "skill/instruction gap".
 2. Skill proposals and problems from Dev/Plan reports and compaction summaries.
 3. Generic, procedure-like passages in AGENTS*.md — migrate them, leave only the trigger
    ("X → skill y").
@@ -35,42 +39,60 @@ solution. Business rules stay in feature docs, decisions in ADRs, session state 
 
 ## Loop
 
-1. Score: for every skill used this cycle, at most ±1 — helped +1, hindered or wrong −1, unused 0.
-   A new skill starts at `score: 1`.
-2. Act on the score: `0` → rewrite (keeps 0, so the next miss deletes it); `−1` → delete. A plain
-   correction is always allowed and leaves the score unchanged.
-3. Create at most one new skill per cycle — the most expensive lesson. Grow by tightening, not by
-   appending; a skill that keeps growing gets split or cut.
-4. Check the ledger first: already rejected? Do not re-propose without new evidence.
+1. Usage: for every skill used this cycle, one row in its `wiki.md` → Usage; keep the last 10
+   (drop the oldest).
+2. Score: per skill used, at most ±1 — helped +1, hindered or wrong −1, loaded but irrelevant 0
+   (frequent ➖ hints at a too broad description). A new skill starts at `score: 1`.
+3. Act on the score: `0` → rewrite (keeps 0, so the next miss deletes it); `−1` → delete a project
+   skill; delete a global skill only after asking the user. A plain correction is always allowed and
+   leaves the score unchanged.
+4. Before proposing a change, read the skill's `wiki.md` → Changes: already rejected? Do not
+   re-propose without new evidence.
 5. Gate: a create, rewrite or delete needs evidence that it would have prevented the observed
    failure or keeps the success; otherwise drop it.
-6. Record one ledger row per create/rewrite/delete/rejection; score-only changes need no row. A
-   wiki pattern only when the lesson is reusable but not (yet) a procedure.
-7. Hand over: trigger line in the agent file (e.g. AGENTS-DEV.md), skill path to Plan and Dev in the
-   next cycle.
+6. Create at most one new skill per cycle — the most expensive lesson. Grow by tightening, not by
+   appending; a skill that keeps growing gets split or cut. A note in `wiki.md` → Notes is the step
+   before: a reusable lesson that is not (yet) a procedure. Promote it into `SKILL.md` once it proved
+   itself, and delete the note.
+7. Record one row in `wiki.md` → Changes per create/rewrite/delete/rejection and per accepted
+   content change; score-only changes need no row.
+8. Hand over: trigger line in the agent file (e.g. AGENTS-DEV.md), skill path to Plan and Dev in
+   the next cycle.
 
-Agents write the skill content; the PO books the score and reads every change back. Promote a
-project skill to a global one only after it proved useful in at least two projects.
+Agents write the skill content; the PO books score, usage and ledger and reads every change back.
+Promote a project skill to a global one only after it proved useful in at least two projects —
+move its `wiki.md` along.
 
-## Wiki file headers
+## wiki.md template
 
-`wiki/index.md`:
-
-```
-# Skill knowledge
-
-Compact catalog of reusable patterns learned from implementation iterations. Each entry states
-problem · root cause · proven response · evidence.
-```
-
-`wiki/skill-impact.md`:
+Append rows only, newest last; edit just your own rows. Evidence may name a project and a path,
+rules in `SKILL.md` stay project-neutral.
 
 ```
-# Skill impact
+# <skill-name> — wiki
 
-Record accepted and rejected skill proposals so ineffective guidance is not proposed repeatedly.
+## Notes
 
-| Date | Iteration | Skill | Proposal | Outcome | Evidence |
-|---|---|---|---|---|---|
+### <Problem in one line>
+- **Problem:** …
+- **Root cause:** …
+- **Proven response:** …
+- **Evidence:** <project, date, review/test>
+
+## Changes
+
+| Date | Project | Proposal | Outcome | Evidence |
+|---|---|---|---|---|
+
+## Usage (last 10)
+
+| Date | Project | Agent | Task | Result | Change wish | Info |
+|---|---|---|---|---|---|---|
 ```
-  
+
+Result: ✅ helped · ❌ wrong or misleading · ➖ loaded, not relevant. Change wish: – · description ·
+content · both — say what in Info.
+
+---
+
+Feedback: report to the PO (Jon) whether this skill helped, what was wrong, outdated or missing, and concrete change wishes. Edit it only on his order.
