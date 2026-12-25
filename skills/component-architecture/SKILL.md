@@ -137,6 +137,15 @@ Details: [references/testing.md](references/testing.md), UI: [references/fronten
   a new class behind the same interface, never a new `if`/`switch` branch in existing code (new payment
   provider → new connector; new discount rule → new function). A facade that is pure workflow is exempt;
   its exchangeable steps are not.
+- **Static only when everything is passed in:** whatever the logic needs from outside and a test or a
+  second client/thread wants to set differently — time (`Clock`), file system (`FileSystem` or a `Path` from
+  it), database (`DataSource`), environment, network, preferences — is injected, never fetched by a static
+  method (`LocalDate.now()`, `Path.of(…)`, `System.getenv` inside logic). No static field holds state, no
+  `current`/singleton accessor; immutable constants are fine. A static function that receives its `Path`
+  is fine — the path carries its file system. Why: only injected things can be mocked or stubbed (fixed time,
+  in-memory file system like Jimfs, in-memory DB over JDBC), and several instances (two chats, two tenants)
+  need their own values. Touching code that violates this: name it and propose the cleanup as its own
+  increment, unasked.
 - **Size:** methods max ~60 lines, classes/files max ~500 lines, in every layer (pages and UI components too).
   Before going over, check:
   ```
