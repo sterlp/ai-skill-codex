@@ -1,16 +1,20 @@
 ---
 name: plan-exploration
-description: Context exploration before planning a new story — descriptors (*.md) first, then build files; broad sweep / narrow reads; index.md per affected folder; traverse goal to exact files; cache found paths in the plan.
+description: Use before planning a new story/ticket, or when asked to scope, find affected files, or assess impact. Produces an evidence-backed context report (docs, files, reuse, constraints, tests, risks). Not for bug tracing or implementation.
 ---
+# Plan exploration
 
-# Plan exploration — explore before deciding (migrated from AGENTS-PLAN.md, 2026-10-20)
+1. Clarify the goal. Ask only if essential information is missing (max 3 questions) - search agents no questions
+2. Orient, docs first:
+   a) Read relevant `**/docs/**/*.md` (docs directories can occur multiple times) and the `index.md` of affected areas, then manifests (pom.xml, package.json, build.gradle).
+   b) Docs lead: they define the intended state; code is verified against them.
+   c) If code deviates from docs, report it as docs/code drift (bug or sync issue). Do not fix either side during exploration.
+3. Search broadly, read narrowly: find candidates via search, read only relevant files/symbols.
+4. Trace: goal → affected area → constraints → architecture → exact files/classes → tests.
+5. Reuse: identify at least one existing pattern to reuse or extend before designing anything new; if none exists, record that explicitly.
+6. Impact: integration points, API contracts, regression areas.
+7. Cache verified paths/symbols in the plan. Implementation starts from them; re-search only if a path fails to resolve or is insufficient.
 
-**Trigger:** neue Story planen, Kontext unklar.
+**Done when:** docs and code findings cite paths/symbols, drift is reported, reuse is resolved, and risks/uncertainties are listed (unverified items marked as assumption). Do not implement.
 
-- **Scan descriptors first** (`*.md`, then `pom.xml` / `package.json` / `build.gradle`); broad sweep
-  = read every `index.md`.
-- **Broad context via search; narrow lookups by reading files directly** — breit suchen, eng lesen.
-- **Traverse goal → affected area → constraints → architecture → exact files/classes.**
-- **Cache file paths in the plan** — never re-search during implementation.
-- **Explicitly search for shared/existing code that overlaps with the goal — identify at least one
-  existing pattern to reuse or extend before designing something new.**
+**Output:** see `output-template.md`
